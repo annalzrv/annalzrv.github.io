@@ -73,14 +73,15 @@
 
   .tape { position: absolute; width: 110px; height: 30px; background: rgba(212,242,90,.75); top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
 
-  .art svg { width: 100%; display: block; overflow: visible; }
-  .art .bob1 { animation: bob 7s ease-in-out infinite; }
-  .art .bob2 { animation: bob 9s ease-in-out infinite reverse; }
-  .art .spin { transform-origin: 125px 125px; animation: spin 24s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .art .draw { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 2s .6s ease forwards; }
-  .art .tw { transform-box: fill-box; transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
-  .art .d2 { animation-delay: -1s; } .art .d3 { animation-delay: -2s; }
+  .glance { position: relative; background: var(--ink); color: #DCE2EE; border-radius: 28px; padding: 34px 32px 26px;
+            box-shadow: 0 30px 60px -30px rgba(11,27,46,.6); transform: rotate(1.2deg); }
+  .glance .tape { top: -14px; }
+  .g-row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: 16.5px; line-height: 1.45; }
+  .g-row:first-of-type { border-top: 0; padding-top: 4px; }
+  .g-k { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); padding-top: 3px; }
+  .g-v b { color: #fff; font-weight: 700; }
+  .g-v a { color: #fff; text-decoration: underline; text-decoration-color: var(--lav); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .g-v a:hover { color: var(--lime); text-decoration-color: var(--lime); }
   /* floating decorations */
   .deco { position: absolute; pointer-events: none; z-index: 0; }
   .spark { color: var(--lavd); animation: twinkle 3s ease-in-out infinite; }
@@ -205,9 +206,10 @@
   @media (max-width: 900px) {
     .hero-grid, .about-grid, .poster-grid, footer .inner { grid-template-columns: 1fr; }
     .cards { grid-template-columns: 1fr; }
+    .glance { transform: none; padding: 28px 22px 20px; }
+    .g-row { grid-template-columns: 84px 1fr; gap: 12px; font-size: 15.5px; }
     .side { grid-template-columns: 1fr; }
-      .art { max-width: 340px; margin: 0 auto; }
-    .poster-sec { padding: 50px 24px; border-radius: 28px; }
+        .poster-sec { padding: 50px 24px; border-radius: 28px; }
     .road-strip { margin: 0 -24px 28px; }
     .paper { grid-template-columns: 1fr; gap: 10px; }
     .venue { justify-self: start; }
@@ -215,8 +217,7 @@
     .hero { padding-top: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .art .draw { stroke-dashoffset: 0; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     h1 .last::before { transform: rotate(-1.5deg) scaleX(1); }
     .squiggle-under path { stroke-dashoffset: 0; }
     .reveal { opacity: 1; transform: none; }
@@ -239,9 +240,7 @@
 <header class="hero" id="top">
   <!-- floating bits -->
   <svg class="deco spark" style="left:3%;top:120px;width:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
-  <svg class="deco spark l" style="left:46%;top:60px;width:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
   <svg class="deco spark" style="right:4%;bottom:30px;width:22px;animation-delay:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
-  <svg class="deco float" style="right:-60px;top:10px;width:260px;opacity:.55;--r:12deg" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 30c34-26 98-24 124 12s20 92-14 120-102 30-128-8S10 56 44 30z" fill="#EFEDFF"/></svg>
 
   <div class="wrap hero-grid">
     <div style="position:relative;z-index:1">
@@ -258,20 +257,14 @@
     </div>
 
     <div style="position:relative;z-index:1">
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 520 520">
-          <circle class="bob1" cx="330" cy="190" r="150" fill="#D4F25A"/>
-          <path class="bob2" d="M120 250c40-90 170-110 230-40s40 190-50 230-210 20-210-70 0-50 30-120z" fill="#B9B4FF"/>
-          <rect class="spin" x="70" y="70" width="110" height="110" rx="30" fill="none" stroke="#0B1B2E" stroke-width="7"/>
-          <path class="draw" d="M60 420c30-40 50-40 70 0s40 40 70 0 40-40 70 0 40 40 70 0 40-40 70 0" stroke="#0B1B2E" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <path d="M400 330a70 70 0 1 1 0 .1" stroke="#6F63DB" stroke-width="5" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>
-          <g class="tw" fill="#0B1B2E"><path d="M440 80l7 25 25 7-25 7-7 25-7-25-25-7 25-7z"/></g>
-          <g class="tw d2" fill="#6F63DB"><path d="M250 40l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/></g>
-          <g class="tw d3" fill="#5E8A00"><path d="M470 440l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/></g>
-          <circle cx="210" cy="330" r="14" fill="#0B1B2E"/>
-          <circle cx="260" cy="300" r="8" fill="#FBFAFF"/>
-        </svg>
-      </div>
+      <aside class="glance" aria-label="At a glance">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="g-row"><div class="g-k">Now</div><div class="g-v">MSc in Artificial Intelligence, <b>MIPT</b></div></div>
+        <div class="g-row"><div class="g-k">Research</div><div class="g-v">Physics-informed networks, loss-conditional training, interpretability of conditioned models</div></div>
+        <div class="g-row"><div class="g-k">Recent</div><div class="g-v"><a href="#papers">IEEE ICDMW 2026 paper</a>, two <a href="#poster">WiML @ NeurIPS 2026 posters</a>, an <a href="https://arxiv.org/abs/2606.04420">arXiv preprint</a></div></div>
+        <div class="g-row"><div class="g-k">Industry</div><div class="g-v">First ML hire at Halo AI (LLM serving), founder of Lumni AI</div></div>
+        <div class="g-row"><div class="g-k">Before</div><div class="g-v">BSc in Applied Maths, <b>HSE</b>, first in my year</div></div>
+      </aside>
     </div>
   </div>
 </header>
