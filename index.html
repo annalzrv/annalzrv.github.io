@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Lazareva</title>
+<meta name="description" content="Anna Lazareva: ML researcher working on physics-informed neural networks. Master's student in AI at MIPT.">
+<meta property="og:title" content="Anna Lazareva">
+<meta property="og:description" content="Physics-informed neural networks, traffic flow, and when the physics actually helps.">
+<meta property="og:image" content="https://annalzrv.github.io/assets/poster-preview.jpg">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1B2E'/%3E%3Cpath d='M12 38c6-12 10-12 14 0s8 12 14 0 8-12 12 0' stroke='%23D4F25A' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(assets/fonts/Inter-Regular.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 400; font-style: italic; font-display: swap; src: url(assets/fonts/Inter-Italic.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(assets/fonts/Inter-Medium.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(assets/fonts/Inter-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(assets/fonts/Inter-Bold.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(assets/fonts/Inter-ExtraBold.woff2) format("woff2"); }
+  @font-face { font-family: Caveat; font-weight: 500; font-display: swap; src: url(assets/fonts/caveat-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Caveat; font-weight: 700; font-display: swap; src: url(assets/fonts/caveat-latin-700-normal.woff2) format("woff2"); }
+
+  :root {
+    --ink: #0B1B2E; --ink2: #13263F; --muted: #56607A; --paper: #FBFAFF; --card: #FFFFFF;
+    --lav: #B9B4FF; --lavd: #6F63DB; --lavsoft: #EFEDFF;
+    --lime: #D4F25A; --limed: #5E8A00; --limesoft: #F3FBD6;
+    --rule: #E6E4F0; --radius: 22px;
+    --hand: Caveat, "Comic Sans MS", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 18px;
+         line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  ::selection { background: var(--lime); color: var(--ink); }
+  .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; position: relative; }
+  .hand { font-family: var(--hand); font-weight: 700; }
+
+  /* ---------- nav ---------- */
+  nav { position: sticky; top: 14px; z-index: 50; display: flex; justify-content: center; padding: 0 12px; }
+  nav .pill { display: flex; align-items: center; gap: 4px; background: rgba(11,27,46,.92); backdrop-filter: blur(10px);
+              border-radius: 999px; padding: 6px 6px 6px 8px; box-shadow: 0 10px 30px -12px rgba(11,27,46,.45); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  nav .pill::-webkit-scrollbar { display: none; }
+  nav .logo { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; flex: none; margin-right: 4px; }
+  nav .logo svg { width: 22px; }
+  nav a.link { color: #DCE2EE; text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+  nav a.link:hover { background: rgba(212,242,90,.16); color: var(--lime); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 70px 0 40px; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .hi { font-family: var(--hand); font-size: 34px; color: var(--lavd); transform: rotate(-4deg); display: inline-block; margin-bottom: 4px; }
+  .hi .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100% { transform: rotate(0) } 10%,30% { transform: rotate(16deg) } 20%,40% { transform: rotate(-8deg) } }
+  h1 { font-size: clamp(52px, 8.4vw, 104px); line-height: .95; font-weight: 800; letter-spacing: -0.045em; }
+  h1 .last { position: relative; display: inline-block; z-index: 0; }
+  h1 .last::before { content: ""; position: absolute; left: -2%; right: -3%; bottom: 6%; height: 34%; background: var(--lime);
+                     border-radius: 10px 4px 12px 6px; z-index: -1; transform: rotate(-1.5deg) scaleX(0); transform-origin: left;
+                     animation: swipe .9s .5s cubic-bezier(.7,0,.2,1) forwards; }
+  @keyframes swipe { to { transform: rotate(-1.5deg) scaleX(1); } }
+  .squiggle-under { display: block; width: min(360px, 80%); margin: 10px 0 0 4px; }
+  .squiggle-under path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.6s 1s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .lede { font-size: 21px; line-height: 1.5; margin-top: 22px; max-width: 34ch; color: var(--ink); }
+  .lede b { font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 16px;
+          padding: 11px 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--card);
+          transition: transform .18s cubic-bezier(.3,1.6,.6,1), box-shadow .18s, background .18s; box-shadow: 3px 3px 0 var(--ink); }
+  .chip:hover { transform: translate(-2px,-2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); background: var(--lime); }
+  .chip.dark { background: var(--ink); color: var(--lime); }
+  .chip.dark:hover { background: var(--ink2); }
+  .chip svg { width: 18px; height: 18px; }
+  .chip .soon { font-family: var(--hand); font-size: 18px; color: var(--lavd); font-weight: 700; }
+
+  /* the traffic toy */
+  .toy { position: relative; background: var(--ink); border-radius: 32px; padding: 22px; color: #fff;
+         box-shadow: 0 30px 60px -30px rgba(11,27,46,.6); transform: rotate(1.5deg); }
+  .toy canvas { width: 100%; aspect-ratio: 1; display: block; cursor: pointer; border-radius: 20px; }
+  .toy .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: #C9CEDA; margin-top: 10px; padding: 0 6px; flex-wrap: wrap; }
+  .toy .bar b { color: var(--lime); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .toy button { font: 600 14px Inter, sans-serif; color: var(--ink); background: var(--lime); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .toy button:hover { background: #E4FA86; }
+  .toy .legend { display: inline-flex; align-items: center; gap: 8px; }
+  .toy .grad { width: 70px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #8F86F0, var(--lime)); }
+  .note { position: absolute; font-family: var(--hand); font-size: 26px; line-height: 1.05; color: var(--lavd); pointer-events: none; }
+  .note.n1 { left: -190px; top: 110px; transform: rotate(-8deg); width: 170px; text-align: right; }
+  .note.n1 svg { position: absolute; right: -78px; top: 34px; width: 80px; }
+  .tape { position: absolute; width: 110px; height: 30px; background: rgba(212,242,90,.75); top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+          box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+
+  /* floating decorations */
+  .deco { position: absolute; pointer-events: none; z-index: 0; }
+  .spark { color: var(--lavd); animation: twinkle 3s ease-in-out infinite; }
+  .spark.l { color: var(--limed); animation-delay: -1.2s; }
+  @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); opacity: 1 } 50% { transform: scale(.6) rotate(45deg); opacity: .5 } }
+  .float { animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)) } 50% { transform: translateY(-12px) rotate(var(--r,0deg)) } }
+
+  /* ---------- marquee ---------- */
+  .marquee { background: var(--lime); border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(-1.6deg);
+             margin: 60px -20px 40px; overflow: hidden; white-space: nowrap; }
+  .marquee .track { display: inline-flex; gap: 40px; padding: 14px 0; animation: scroll 38s linear infinite; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+  .marquee .track span { display: inline-flex; align-items: center; gap: 40px; }
+  .marquee .track i { font-style: normal; color: var(--lavd); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 70px 0; position: relative; }
+  .kicker { font-family: var(--hand); font-size: 28px; color: var(--lavd); transform: rotate(-2deg); display: inline-block; }
+  h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; margin-bottom: 26px; }
+  h2 .u { background: linear-gradient(transparent 62%, var(--lav) 62%, var(--lav) 92%, transparent 92%); padding: 0 4px; }
+  p + p { margin-top: 14px; }
+  .muted { color: var(--muted); }
+
+  .about-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 56px; align-items: start; }
+  .about-grid p { font-size: 19px; max-width: 60ch; }
+  .sticky { background: var(--lav); padding: 26px 26px 30px; border-radius: 4px 18px 6px 16px; transform: rotate(2.5deg);
+            box-shadow: 0 18px 30px -18px rgba(11,27,46,.45); position: relative; }
+  .sticky::before { content: ""; position: absolute; top: -14px; left: 40%; width: 90px; height: 28px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+  .sticky h3 { font-family: var(--hand); font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 12px; }
+  .sticky ul { list-style: none; display: grid; gap: 10px; font-size: 16.5px; }
+  .sticky li { display: flex; gap: 10px; }
+  .sticky li::before { content: "✦"; color: var(--ink); flex: none; }
+
+  .squig-div { display: block; width: 100%; height: 26px; margin: 0 auto; }
+
+  /* research cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px 24px 24px; position: relative;
+          transition: transform .25s cubic-bezier(.3,1.5,.6,1), box-shadow .25s; box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; }
+  .card:nth-child(1) { transform: rotate(-1deg); } .card:nth-child(2) { transform: rotate(.8deg); } .card:nth-child(3) { transform: rotate(-.6deg); }
+  .card:hover { transform: rotate(0) translateY(-6px); box-shadow: 10px 12px 0 var(--ink); }
+  .card .icon { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 16px; }
+  .card .icon svg { width: 40px; height: 40px; }
+  .card h3 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .card p { font-size: 16.5px; color: #2A3550; }
+  .card .more { margin-top: auto; padding-top: 16px; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .card .more:hover { text-decoration: underline wavy var(--lavd); text-underline-offset: 5px; }
+  .tag { position: absolute; top: -14px; right: 18px; font-family: var(--hand); font-size: 21px; font-weight: 700; padding: 1px 12px; border-radius: 999px; border: 2px solid var(--ink); transform: rotate(4deg); }
+
+  /* papers */
+  .papers { display: grid; gap: 16px; }
+  .paper { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: start; padding: 22px 24px; background: var(--card);
+           border-radius: var(--radius); border: 1.5px solid var(--rule); transition: border-color .2s, transform .2s; }
+  .paper:hover { border-color: var(--ink); transform: translateX(4px); }
+  .venue { font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; padding: 6px 10px; border-radius: 10px; text-align: center; line-height: 1.25; }
+  .v-lime { background: var(--lime); } .v-lav { background: var(--lav); } .v-ink { background: var(--ink); color: var(--lime); } .v-soft { background: var(--lavsoft); color: var(--lavd); }
+  .paper h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
+  .paper .auth { font-size: 15.5px; color: var(--muted); margin-top: 4px; }
+  .paper .auth b { color: var(--ink); font-weight: 700; }
+  .paper .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .paper .links a { font-size: 14px; font-weight: 700; text-decoration: none; padding: 4px 12px; border-radius: 999px; background: var(--lavsoft); color: var(--lavd); }
+  .paper .links a:hover { background: var(--lav); color: var(--ink); }
+
+  /* poster */
+  .poster-sec { background: var(--ink); color: #fff; border-radius: 40px; padding: 70px 56px 64px; margin: 40px 0; overflow: hidden; }
+  .poster-sec h2 { color: #fff; }
+  .poster-sec h2 .u { background: linear-gradient(transparent 62%, rgba(185,180,255,.55) 62%, rgba(185,180,255,.55) 92%, transparent 92%); }
+  .poster-sec .kicker { color: var(--lime); }
+  .poster-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+  .poster-grid p { color: #DCE2EE; font-size: 18px; }
+  .poster-grid p b { color: var(--lime); }
+  .frame { position: relative; background: #fff; padding: 12px; border-radius: 8px; transform: rotate(-2deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+           transition: transform .35s cubic-bezier(.3,1.4,.6,1); display: block; }
+  .frame:hover { transform: rotate(0) scale(1.02); }
+  .frame img { display: block; width: 100%; border-radius: 3px; }
+  .frame .tape { top: -14px; }
+  .frame .tape.r { left: auto; right: -20px; top: 30%; transform: rotate(80deg); background: rgba(185,180,255,.85); }
+  .poster-sec .chip { color: var(--ink); }
+  .bignum { display: flex; gap: 18px; margin: 24px 0 28px; flex-wrap: wrap; }
+  .bignum div { background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 18px; }
+  .bignum strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
+  .bignum span { font-size: 14px; color: #C9CEDA; }
+  .road-strip { height: 14px; margin: 0 -56px 34px; background: repeating-linear-gradient(90deg, var(--lime) 0 44px, transparent 44px 72px); background-size: 72px 4px; background-repeat: repeat-x; background-position: 0 50%; animation: drive 1.2s linear infinite; }
+  @keyframes drive { to { background-position: 72px 50%; } }
+
+  /* experience */
+  .timeline { position: relative; display: grid; gap: 26px; padding-left: 38px; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px;
+                      background: repeating-linear-gradient(var(--ink) 0 14px, transparent 14px 24px); }
+  .tl { position: relative; }
+  .tl::before { content: ""; position: absolute; left: -36px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--lime); border: 3px solid var(--ink); }
+  .tl:nth-child(even)::before { background: var(--lav); }
+  .tl .when { font-family: var(--hand); font-size: 22px; color: var(--lavd); line-height: 1; }
+  .tl h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; margin: 4px 0 4px; }
+  .tl p { font-size: 16.5px; color: #2A3550; max-width: 70ch; }
+
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .proj { display: flex; gap: 18px; align-items: center; padding: 22px; border-radius: var(--radius); background: var(--limesoft); border: 2px solid var(--ink);
+          text-decoration: none; transition: transform .2s cubic-bezier(.3,1.6,.6,1), box-shadow .2s; box-shadow: 4px 4px 0 var(--ink); }
+  .proj:hover { transform: translate(-3px,-3px) rotate(-.5deg); box-shadow: 8px 8px 0 var(--ink); }
+  .proj.lv { background: var(--lavsoft); }
+  .proj svg { width: 76px; flex: none; }
+  .proj h3 { font-size: 19px; font-weight: 800; }
+  .proj p { font-size: 15px; color: var(--muted); }
+
+  /* footer */
+  footer { background: var(--ink); color: #DCE2EE; margin-top: 80px; position: relative; overflow: hidden; }
+  footer .lane { height: 6px; background: repeating-linear-gradient(90deg, var(--lime) 0 40px, transparent 40px 66px); margin-top: 56px; opacity: .9; }
+  footer .car { position: absolute; bottom: 70px; left: -80px; width: 64px; animation: carrun 11s linear infinite; }
+  @keyframes carrun { to { left: calc(100% + 80px); } }
+  footer .inner { padding: 64px 0 90px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; }
+  footer h2 { color: #fff; margin-bottom: 14px; }
+  footer a.mail { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--lime); text-decoration: none; letter-spacing: -0.02em; border-bottom: 3px solid transparent; }
+  footer a.mail:hover { border-bottom-color: var(--lime); }
+  footer .small { font-size: 14px; color: #8E99B0; margin-top: 18px; }
+  footer .fine { text-align: right; font-family: var(--hand); font-size: 24px; color: var(--lav); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .poster-grid, footer .inner { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .side { grid-template-columns: 1fr; }
+    .note.n1 { display: none; }
+    .toy { max-width: 460px; margin: 10px auto 0; }
+    .poster-sec { padding: 50px 24px; border-radius: 28px; }
+    .road-strip { margin: 0 -24px 28px; }
+    .paper { grid-template-columns: 1fr; gap: 10px; }
+    .venue { justify-self: start; }
+    footer .fine { text-align: left; }
+    .hero { padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    h1 .last::before { transform: rotate(-1.5deg) scaleX(1); }
+    .squiggle-under path { stroke-dashoffset: 0; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="pill">
+    <a href="#top" class="logo" aria-label="Back to top"><svg viewBox="0 0 40 20"><path d="M3 12c4-8 7-8 9 0s5 8 9 0 6-8 9 0 5 6 7 2" stroke="#0B1B2E" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></a>
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#research">Research</a>
+    <a class="link" href="#papers">Papers</a>
+    <a class="link" href="#poster">Poster</a>
+    <a class="link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <!-- floating bits -->
+  <svg class="deco spark" style="left:3%;top:120px;width:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <svg class="deco spark l" style="left:46%;top:60px;width:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <svg class="deco spark" style="right:4%;bottom:30px;width:22px;animation-delay:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <svg class="deco float" style="right:-60px;top:10px;width:260px;opacity:.55;--r:12deg" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 30c34-26 98-24 124 12s20 92-14 120-102 30-128-8S10 56 44 30z" fill="#EFEDFF"/></svg>
+
+  <div class="wrap hero-grid">
+    <div style="position:relative;z-index:1">
+      <span class="hi">hi, I'm <span class="wave">👋</span></span>
+      <h1>Anna<br><span class="last">Lazareva</span></h1>
+      <svg class="squiggle-under" viewBox="0 0 360 24" aria-hidden="true"><path d="M4 14c18-12 30-12 42 0s26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 22 10 30 2" stroke="#6F63DB" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>
+      <p class="lede">I'm an ML researcher working on <b>physics-informed neural networks</b>: networks that learn from data and from the equations the data should obey. I'm doing a master's in AI at MIPT.</p>
+      <div class="chips">
+        <a class="chip dark" href="mailto:annelzrv@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email me</a>
+        <a class="chip" href="https://github.com/annalzrv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.9 4.5 18.9 4.8 18.9 4.8c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="chip" href="https://arxiv.org/abs/2606.04420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a>
+        <span class="chip" title="Coming soon" style="cursor:default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Scholar <span class="soon">soon!</span></span>
+      </div>
+    </div>
+
+    <div style="position:relative;z-index:1">
+      <div class="note n1">tap a car to make it brake!
+        <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M4 8c22-6 44 0 58 26" stroke="#6F63DB" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 30l11 6 2-12" stroke="#6F63DB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <figure class="toy" aria-label="Animated ring road with cars forming stop-and-go waves">
+        <span class="tape" aria-hidden="true"></span>
+        <canvas id="ring" width="900" height="900"></canvas>
+        <figcaption class="bar">
+          <span class="legend"><span>slow</span><span class="grad"></span><span>fast</span></span>
+          <span>stopped: <b id="stopped">0</b></span>
+          <button id="reset" type="button">reset</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>physics-informed ML <i>✦</i> PDEs <i>✦</i> traffic waves <i>✦</i> loss-conditional training <i>✦</i> sparse sensors <i>✦</i> interpretability <i>✦</i> neural operators <i>✦</i> LLM serving <i>✦</i></span>
+    <span>physics-informed ML <i>✦</i> PDEs <i>✦</i> traffic waves <i>✦</i> loss-conditional training <i>✦</i> sparse sensors <i>✦</i> interpretability <i>✦</i> neural operators <i>✦</i> LLM serving <i>✦</i></span>
+  </div>
+</div>
+
+<main>
+<section id="about" class="reveal">
+  <div class="wrap about-grid">
+    <div>
+      <span class="kicker">about me</span>
+      <h2>A bit of <span class="u">background</span></h2>
+      <p>I studied applied maths and machine learning at HSE University and graduated first in my year. Now I'm doing a master's in AI at MIPT, and I keep doing research with Alexander Tarakanov on physics-informed networks.</p>
+      <p>Most of my research asks one question in different forms: when does knowing the physics actually help a neural network? Sometimes it helps a lot, and sometimes it gets in the way. I like finding out which, with careful baselines and enough seeds to trust the answer.</p>
+      <p>Before and alongside research I built ML systems at startups. I was the first ML hire at Halo AI, where I worked on LLM serving and grew the AI team, and I'm now building my own company, Lumni AI. I started with computer vision, segmenting coastal litter in 150,000 drone images with Yandex researchers in Kamchatka.</p>
+    </div>
+    <aside class="sticky" aria-label="Right now">
+      <h3>right now ✶</h3>
+      <ul>
+        <li>presenting a poster at WiML at NeurIPS 2026 in Atlanta</li>
+        <li>making one network cover a whole family of PDEs</li>
+        <li>looking inside conditioned networks with functional ANOVA</li>
+        <li>MSc in AI at MIPT</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<svg class="squig-div wrap" viewBox="0 0 1120 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q 17.5 0 35 13 T 70 13 T 105 13 T 140 13 T 175 13 T 210 13 T 245 13 T 280 13 T 315 13 T 350 13 T 385 13 T 420 13 T 455 13 T 490 13 T 525 13 T 560 13 T 595 13 T 630 13 T 665 13 T 700 13 T 735 13 T 770 13 T 805 13 T 840 13 T 875 13 T 910 13 T 945 13 T 980 13 T 1015 13 T 1050 13 T 1085 13 T 1120 13" stroke="#B9B4FF" stroke-width="3" fill="none"/></svg>
+
+<section id="research" class="reveal">
+  <div class="wrap">
+    <span class="kicker">what I work on</span>
+    <h2>Research <span class="u">threads</span></h2>
+    <div class="cards">
+      <article class="card">
+        <span class="tag" style="background:var(--lime)">ICDMW '26</span>
+        <div class="icon" style="background:var(--limesoft)"><svg viewBox="0 0 48 48" fill="none" stroke="#0B1B2E" stroke-width="3" stroke-linecap="round"><path d="M4 36h40M4 14h40"/><path d="M8 25h6M20 25h6M32 25h6" stroke="#5E8A00"/><circle cx="12" cy="8" r="3" fill="#D4F25A"/><circle cx="36" cy="8" r="3" fill="#B9B4FF"/></svg></div>
+        <h3>When does physics help?</h3>
+        <p>In traffic state estimation, adding the conservation law makes estimates slightly worse when sensors are dense and cuts the error roughly in half when they are sparse.</p>
+        <a class="more" href="#poster">See the poster →</a>
+      </article>
+      <article class="card">
+        <span class="tag" style="background:var(--lav)">arXiv</span>
+        <div class="icon" style="background:var(--lavsoft)"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round"><path d="M4 34c8-14 14-14 20 0s12 14 20 0" stroke="#0B1B2E"/><path d="M4 26c8-12 14-12 20 0s12 12 20 0" stroke="#6F63DB"/><path d="M4 18c8-10 14-10 20 0s12 10 20 0" stroke="#B9B4FF"/></svg></div>
+        <h3>One network, many PDEs</h3>
+        <p>Loss-conditional PINNs take the loss weights or physical coefficients as inputs, so a single network covers a whole family of problems without retuning for each one.</p>
+        <a class="more" href="https://arxiv.org/abs/2606.04420">Read the preprint →</a>
+      </article>
+      <article class="card">
+        <span class="tag" style="background:#fff">EAGE '25</span>
+        <div class="icon" style="background:#F2F3F7"><svg viewBox="0 0 48 48" fill="none" stroke="#0B1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h18v24h22"/><path d="M26 8c2 3 2 6 0 9M30 8c2 3 2 6 0 9" stroke="#6F63DB"/></svg></div>
+        <h3>Shocks without derivatives</h3>
+        <p>Weak-form PINNs replace the differential loss with its integral form, so the network never has to differentiate across a saturation shock in oil–water flow.</p>
+        <a class="more" href="https://doi.org/10.3997/2214-4609.2025101416">Read the paper →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="papers" class="reveal">
+  <div class="wrap">
+    <span class="kicker">papers & posters</span>
+    <h2>Things I've <span class="u">written</span></h2>
+    <div class="papers">
+      <article class="paper">
+        <div class="venue v-ink">ICDMW<br>2026</div>
+        <div><h3>When Does Physics Beat Data? Data-Efficient Traffic State Estimation with Amortized PINNs</h3>
+          <div class="auth"><b>A. Lazareva</b>, A. Tarakanov · IEEE ICDM Workshops, SSTDM</div></div>
+      </article>
+      <article class="paper">
+        <div class="venue v-lime">WiML<br>2026</div>
+        <div><h3>Physics Priors Are Insurance: A Sign Change with Sensing Density in Traffic State Estimation</h3>
+          <div class="auth"><b>A. Lazareva</b> · Women in Machine Learning Workshop at NeurIPS, poster</div>
+          <div class="links"><a href="assets/lazareva-wiml2026-poster.pdf">poster (PDF)</a></div></div>
+      </article>
+      <article class="paper">
+        <div class="venue v-lav">WiML<br>2026</div>
+        <div><h3>A Flat Curve Means Two Opposite Things: Reading Loss-Conditional Training Correctly</h3>
+          <div class="auth">V. Nazarenko, <b>A. Lazareva</b>, A. Tarakanov · Women in Machine Learning Workshop at NeurIPS, poster</div></div>
+      </article>
+      <article class="paper">
+        <div class="venue v-soft">arXiv<br>2026</div>
+        <div><h3>Loss-Conditional PINNs for Parametric PDE Families</h3>
+          <div class="auth"><b>A. Lazareva</b>, A. Tarakanov · arXiv:2606.04420</div>
+          <div class="links"><a href="https://arxiv.org/abs/2606.04420">arXiv</a></div></div>
+      </article>
+      <article class="paper">
+        <div class="venue v-soft">EAGE<br>2025</div>
+        <div><h3>WPINNs for Modeling Discontinuous Subsurface Flow</h3>
+          <div class="auth">T. Lidzhiev, <b>A. Lazareva</b>, A. Tarakanov · 86th EAGE Annual Conference, Toulouse</div>
+          <div class="links"><a href="https://doi.org/10.3997/2214-4609.2025101416">DOI</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section id="poster" class="poster-sec reveal">
+  <div class="road-strip" aria-hidden="true"></div>
+  <div class="poster-grid">
+    <div>
+      <span class="kicker">WiML at NeurIPS 2026 · Atlanta</span>
+      <h2>Physics priors are <span class="u">insurance</span></h2>
+      <p>I took two freeways from the NGSIM dataset, hid more and more of the roadside sensors, and compared a network trained with the traffic conservation law against the same network without it.</p>
+      <div class="bignum">
+        <div><strong>+0.03–0.05</strong><span>extra error with physics,<br>dense sensors</span></div>
+        <div><strong>0.65 → 0.34</strong><span>error without → with physics,<br>90% of sensors hidden</span></div>
+      </div>
+      <p>The physics term carries stop-and-go waves across the gaps between sensors. With dense sensors that adds little and the model's bias shows; with sparse sensors it is what makes the estimate work.</p>
+      <div class="chips"><a class="chip" href="assets/lazareva-wiml2026-poster.pdf">Download the poster (PDF)</a></div>
+    </div>
+    <a class="frame" href="assets/lazareva-wiml2026-poster.pdf" aria-label="Open the poster PDF">
+      <span class="tape" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <img src="assets/poster-preview.jpg" alt="Poster: Physics Priors Are Insurance, with the sign-change chart in the middle" loading="lazy" width="1543" height="992">
+    </a>
+  </div>
+</section>
+</div>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <span class="kicker">the path so far</span>
+    <h2>Where I've <span class="u">been</span></h2>
+    <div class="timeline">
+      <div class="tl"><div class="when">2026 – now</div><h3>MSc in Artificial Intelligence, MIPT</h3><p>English-taught program, plus ongoing research with Alexander Tarakanov.</p></div>
+      <div class="tl"><div class="when">2026 – now</div><h3>Founder, Lumni AI</h3><p>A creative-generation product for brands, combining diffusion models and LLMs.</p></div>
+      <div class="tl"><div class="when">2024 – 2026</div><h3>Founding ML engineer, Halo AI</h3><p>First ML hire. LLM serving and a model router across self-hosted and external models, and an AI team that grew to eight.</p></div>
+      <div class="tl"><div class="when">2022 – 2026</div><h3>BSc in Applied Mathematics, HSE University</h3><p>Machine learning track, first in my graduating year. Teaching assistant for Deep Learning and Applied Python.</p></div>
+      <div class="tl"><div class="when">2023 – 2024</div><h3>Computer vision, Yandex &amp; Kamchatka National Park</h3><p>Segmentation models that find coastal litter in 150,000 drone images.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">for fun</span>
+    <h2>Side <span class="u">projects</span></h2>
+    <div class="side">
+      <a class="proj" href="earthquake_map.html">
+        <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M2 20h14l4-10 5 22 5-30 5 34 5-24 4 12 4-4h30" stroke="#0B1B2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Earthquake map</h3><p>Fifty years of USGS earthquakes on an interactive map. Started after my first earthquake in LA. (Big file, give it a moment.)</p></div>
+      </a>
+      <a class="proj lv" href="https://github.com/annalzrv">
+        <svg viewBox="0 0 80 40" aria-hidden="true"><rect x="6" y="6" width="68" height="28" rx="8" stroke="#0B1B2E" stroke-width="3" fill="#fff"/><path d="M18 20h6M30 14v12M40 16l6 4-6 4M56 20h8" stroke="#6F63DB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>More on GitHub</h3><p>Coursework, MLOps projects, and small tools.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="lane" aria-hidden="true"></div>
+  <svg class="car" viewBox="0 0 64 30" aria-hidden="true"><rect x="4" y="8" width="54" height="14" rx="6" fill="#D4F25A"/><path d="M16 8l6-6h16l8 6" fill="#B9B4FF"/><circle cx="17" cy="23" r="5" fill="#0B1B2E" stroke="#fff" stroke-width="2"/><circle cx="46" cy="23" r="5" fill="#0B1B2E" stroke="#fff" stroke-width="2"/></svg>
+  <div class="wrap inner">
+    <div>
+      <span class="kicker" style="color:var(--lime)">say hi</span>
+      <h2>Let's talk</h2>
+      <a class="mail" href="mailto:annelzrv@gmail.com">annelzrv@gmail.com</a>
+      <p class="small">© 2026 Anna Lazareva</p>
+    </div>
+    <div class="fine">drawn with lots of squiggles ~</div>
+  </div>
+</footer>
+
+<script>
+/* Ring-road traffic: the optimal-velocity car-following model (Bando et al., 1995).
+   With uniform spacing the flow is unstable, so stop-and-go waves form on their own,
+   the same waves the poster is about. Tap a car to make it brake. */
+(() => {
+  const cv = document.getElementById("ring"), ctx = cv.getContext("2d");
+  const N = 36, L = 72, a = 1.0, dt = 0.05;
+  const V = h => Math.tanh(h - 2) + Math.tanh(2);          // desired speed for headway h
+  const VMAX = 1 + Math.tanh(2);
+  let x, v;
+  const stoppedEl = document.getElementById("stopped");
+  function reset() {
+    x = Array.from({ length: N }, (_, i) => i * L / N + (Math.random() - .5) * 0.15);
+    v = Array.from({ length: N }, () => V(L / N));
+  }
+  reset();
+  document.getElementById("reset").onclick = reset;
+
+  function step() {
+    const order = x.map((xi, i) => [((xi % L) + L) % L, i]).sort((p, q) => p[0] - q[0]);
+    const acc = new Array(N);
+    for (let k = 0; k < N; k++) {
+      const [xi, i] = order[k], [xj] = order[(k + 1) % N];
+      let h = xj - xi; if (h <= 0) h += L;
+      acc[i] = a * (V(h) - v[i]);
+    }
+    for (let i = 0; i < N; i++) { v[i] = Math.max(0, v[i] + acc[i] * dt); x[i] += v[i] * dt; }
+  }
+
+  const lerp = (p, q, t) => p + (q - p) * t;
+  function color(s) {                       // lavender (slow) to lime (fast)
+    const t = Math.min(1, Math.max(0, s / VMAX));
+    const c0 = [143, 134, 240], c1 = [212, 242, 90];
+    return `rgb(${c0.map((c, k) => Math.round(lerp(c, c1[k], t))).join(",")})`;
+  }
+  const W = cv.width, C = W / 2, R = W * 0.36;
+  function draw(time) {
+    ctx.clearRect(0, 0, W, W);
+    // road
+    ctx.lineWidth = W * 0.12; ctx.strokeStyle = "#13263F";
+    ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,.25)";
+    ctx.beginPath(); ctx.arc(C, C, R + W * 0.06, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(C, C, R - W * 0.06, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([22, 18]); ctx.lineDashOffset = -time / 40; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(212,242,90,.55)";
+    ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    // centre label
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 64px Inter, sans-serif";
+    ctx.fillText("36 cars,", C, C - 18); ctx.fillText("one road", C, C + 52);
+    ctx.font = "600 30px Caveat, cursive"; ctx.fillStyle = "#B9B4FF";
+    ctx.fillText("jams appear by themselves", C, C + 110);
+    // cars
+    let stopped = 0;
+    for (let i = 0; i < N; i++) {
+      const th = (x[i] / L) * Math.PI * 2 - Math.PI / 2;
+      const px = C + R * Math.cos(th), py = C + R * Math.sin(th);
+      if (v[i] < 0.15) stopped++;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(th + Math.PI / 2);
+      ctx.fillStyle = color(v[i]);
+      ctx.beginPath(); ctx.roundRect(-20, -12, 40, 24, 8); ctx.fill();
+      ctx.fillStyle = "rgba(11,27,46,.55)"; ctx.fillRect(4, -8, 8, 16);
+      ctx.restore();
+    }
+    stoppedEl.textContent = stopped;
+  }
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (let k = 0; k < 2400; k++) step();     // start with waves already formed
+  function frame(t) { if (!still) for (let k = 0; k < 4; k++) step(); draw(t || 0); if (!still) requestAnimationFrame(frame); }
+  document.fonts ? document.fonts.ready.then(() => requestAnimationFrame(frame)) : requestAnimationFrame(frame);
+
+  cv.addEventListener("click", e => {           // brake the car nearest to the tap
+    const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * W / r.width, my = (e.clientY - r.top) * W / r.height;
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < N; i++) {
+      const th = (x[i] / L) * Math.PI * 2 - Math.PI / 2, d = Math.hypot(C + R * Math.cos(th) - mx, C + R * Math.sin(th) - my);
+      if (d < bd) { bd = d; best = i; }
+    }
+    v[best] = 0;
+    if (still) draw(0);
+  });
+})();
+
+/* fade sections in as they scroll into view */
+(() => {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
