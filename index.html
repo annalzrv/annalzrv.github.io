@@ -173,7 +173,7 @@
   .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px;
                       background: repeating-linear-gradient(var(--ink) 0 14px, transparent 14px 24px); }
   .tl { position: relative; }
-  .tl::before { content: ""; position: absolute; left: -36px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--lime); border: 3px solid var(--ink); }
+  .tl::before { content: ""; position: absolute; box-sizing: border-box; left: -38px; top: 5px; width: 25px; height: 25px; border-radius: 50%; background: var(--lime); border: 3px solid var(--ink); }
   .tl:nth-child(even)::before { background: var(--lav); }
   .tl .when { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lavd); line-height: 1.2; }
   .tl h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; margin: 4px 0 4px; }
@@ -246,12 +246,13 @@
     <div style="position:relative;z-index:1">
       <span class="hi">Hi, I'm <span class="wave">👋</span></span>
       <h1>Anna<br><span class="last">Lazareva</span></h1>
-      <svg class="squiggle-under" viewBox="0 0 360 24" aria-hidden="true"><path d="M4 14c18-12 30-12 42 0s26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 22 10 30 2" stroke="#6F63DB" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>
+      <svg class="squiggle-under" viewBox="0 -4 360 34" overflow="visible" aria-hidden="true"><path d="M4 14c18-12 30-12 42 0s26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 26 12 40 0 28-12 42 0 22 10 30 2" stroke="#6F63DB" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>
       <p class="lede">I'm an ML researcher and engineer. I work on <b>scientific machine learning</b> and have built <b>LLM systems</b> at startups. I'm doing a master's in AI at MIPT.</p>
       <div class="chips">
         <a class="chip dark" href="mailto:annelzrv@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email me</a>
         <a class="chip" href="https://github.com/annalzrv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.9 4.5 18.9 4.8 18.9 4.8c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-        <a class="chip" href="https://arxiv.org/abs/2606.04420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a>
+        <a class="chip" href="https://www.linkedin.com/in/annalazarevamle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>LinkedIn</a>
+        <a class="chip" href="https://arxiv.org/search/?searchtype=author&amp;query=Lazareva%2C+Anna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a>
         <a class="chip" href="https://scholar.google.com/citations?user=bgrZKkMAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Google Scholar</a>
       </div>
     </div>
@@ -261,8 +262,9 @@
         <span class="tape" aria-hidden="true"></span>
         <div class="g-row"><div class="g-k">Now</div><div class="g-v">MSc in Artificial Intelligence, <b>MIPT</b></div></div>
         <div class="g-row"><div class="g-k">Research</div><div class="g-v">Physics-informed networks, loss-conditional training, interpretability of conditioned models</div></div>
-        <div class="g-row"><div class="g-k">Recent</div><div class="g-v"><a href="#papers">IEEE ICDMW 2026 paper</a>, two <a href="#poster">WiML @ NeurIPS 2026 posters</a>, an <a href="https://arxiv.org/abs/2606.04420">arXiv preprint</a></div></div>
-        <div class="g-row"><div class="g-k">Industry</div><div class="g-v">First ML hire at Halo AI (LLM serving), founder of Lumni AI</div></div>
+        <div class="g-row"><div class="g-k">Recent</div><div class="g-v"><a href="#papers">IEEE ICDMW 2026 paper</a>, two <a href="#poster">WiML @ NeurIPS 2026 posters</a>, an <a href="#papers">EAGE 2025 paper</a>, <a href="https://arxiv.org/search/?searchtype=author&amp;query=Lazareva%2C+Anna">two arXiv preprints</a></div></div>
+        <div class="g-row"><div class="g-k">Industry</div><div class="g-v">Founding ML engineer at Halo AI, founder of Lumni AI</div></div>
+        <div class="g-row"><div class="g-k">Teaching</div><div class="g-v">Thesis advisor at <b>HSE</b>, Applied Mathematics and Information Science</div></div>
         <div class="g-row"><div class="g-k">Before</div><div class="g-v">BSc in Applied Maths, <b>HSE</b>, first in my year</div></div>
       </aside>
     </div>
@@ -284,7 +286,7 @@
       <h2>A bit of <span class="u">background</span></h2>
       <p>I studied applied maths and machine learning at HSE University and graduated first in my year. Now I'm doing a master's in AI at MIPT, and I keep doing research with Alexander Tarakanov on physics-informed networks.</p>
       <p>Most of my research asks one question in different forms: when does knowing the physics actually help a neural network? Sometimes it helps a lot, and sometimes it gets in the way. I like finding out which, with careful baselines and enough seeds to trust the answer.</p>
-      <p>Before and alongside research I built ML systems at startups. I was the first ML hire at Halo AI, where I worked on LLM serving and grew the AI team, and I'm now building my own company, Lumni AI. I started with computer vision, segmenting coastal litter in 150,000 drone images with Yandex researchers in Kamchatka.</p>
+      <p>Before and alongside research I built ML systems at startups. At Halo AI I was the founding ML engineer: I built the company's LLM serving and a model router that cut inference cost by about 30%, and grew the AI team to eight. Now I'm building my own company, Lumni AI. I started with computer vision, segmenting coastal litter in 150,000 drone images with Yandex researchers in Kamchatka.</p>
     </div>
     <aside class="sticky" aria-label="Right now">
       <h3>Right now</h3>
@@ -338,7 +340,8 @@
       <article class="paper">
         <div class="venue v-ink">ICDMW<br>2026</div>
         <div><h3>When Does Physics Beat Data? Data-Efficient Traffic State Estimation with Amortized PINNs</h3>
-          <div class="auth"><b>A. Lazareva</b>, A. Tarakanov · IEEE ICDM Workshops, SSTDM</div></div>
+          <div class="auth"><b>A. Lazareva</b>, A. Tarakanov · IEEE ICDM Workshops, SSTDM</div>
+          <div class="links"><a href="https://arxiv.org/abs/2611.11881">arXiv</a></div></div>
       </article>
       <article class="paper">
         <div class="venue v-lime">WiML<br>2026</div>
@@ -379,7 +382,7 @@
         <div><strong>+0.03–0.05</strong><span>extra error with physics,<br>dense sensors</span></div>
         <div><strong>0.65 → 0.34</strong><span>error without → with physics,<br>90% of sensors hidden</span></div>
       </div>
-      <p>The physics term carries stop-and-go waves across the gaps between sensors. With dense sensors that adds little and the model's bias shows; with sparse sensors it is what makes the estimate work.</p>
+      <p>With dense sensors, the physics term adds little new information and slightly increases the error. With sparse sensors, it keeps the stop-and-go waves between sensors and cuts the error by 30–48%.</p>
       <div class="chips"><a class="chip" href="assets/lazareva-wiml2026-poster.pdf">Download the poster (PDF)</a></div>
     </div>
     <a class="frame" href="assets/lazareva-wiml2026-poster.pdf" aria-label="Open the poster PDF">
@@ -396,8 +399,9 @@
     <h2>Where I've <span class="u">been</span></h2>
     <div class="timeline">
       <div class="tl"><div class="when">2026 – now</div><h3>MSc in Artificial Intelligence, MIPT</h3><p>English-taught program, plus ongoing research with Alexander Tarakanov.</p></div>
+      <div class="tl"><div class="when">2026 – now</div><h3>Thesis advisor, HSE University</h3><p>Advising a bachelor's thesis in Applied Mathematics and Information Science, the program I graduated from, on processing news texts with LLMs: translation, information extraction and question answering.</p></div>
       <div class="tl"><div class="when">2026 – now</div><h3>Founder, Lumni AI</h3><p>A creative-generation product for brands, combining diffusion models and LLMs.</p></div>
-      <div class="tl"><div class="when">2024 – 2026</div><h3>Founding ML engineer, Halo AI</h3><p>First ML hire. LLM serving and a model router across self-hosted and external models, and an AI team that grew to eight.</p></div>
+      <div class="tl"><div class="when">2024 – 2026</div><h3>Founding ML engineer, Halo AI</h3><p>Built the ML stack from scratch: LLM serving, a model router across self-hosted and external models that cut inference cost by about 30%, and an AI team that grew to eight.</p></div>
       <div class="tl"><div class="when">2022 – 2026</div><h3>BSc in Applied Mathematics, HSE University</h3><p>Machine learning track, first in my graduating year. Teaching assistant for Deep Learning and Applied Python.</p></div>
       <div class="tl"><div class="when">2023 – 2024</div><h3>Computer vision, Yandex &amp; Kamchatka National Park</h3><p>Segmentation models that find coastal litter in 150,000 drone images.</p></div>
     </div>
