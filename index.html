@@ -161,6 +161,9 @@
   .frame .tape { top: -14px; }
   .frame .tape.r { left: auto; right: -20px; top: 30%; transform: rotate(80deg); background: rgba(185,180,255,.85); }
   .poster-sec .chip { color: var(--ink); }
+  .poster-grid.second { margin-top: 70px; padding-top: 60px; border-top: 1.5px dashed rgba(255,255,255,.18); }
+  .frame.portrait { max-width: 400px; justify-self: center; transform: rotate(2deg); }
+  .frame.portrait:hover { transform: rotate(0) scale(1.02); }
   .bignum { display: flex; gap: 18px; margin: 24px 0 28px; flex-wrap: wrap; }
   .bignum div { background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 18px; }
   .bignum strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
@@ -232,7 +235,7 @@
     <a class="link" href="#about">About</a>
     <a class="link" href="#research">Research</a>
     <a class="link" href="#papers">Papers</a>
-    <a class="link" href="#poster">Poster</a>
+    <a class="link" href="#poster">Posters</a>
     <a class="link" href="#contact">Contact</a>
   </div>
 </nav>
@@ -352,7 +355,8 @@
       <article class="paper">
         <div class="venue v-lav">NeurIPS<br>Workshop<br>2026</div>
         <div><h3>A Flat Curve Means Two Opposite Things: Reading Loss-Conditional Training Correctly</h3>
-          <div class="auth">V. Nazarenko, <b>A. Lazareva</b>, A. Tarakanov · NeurIPS 2026 Workshop (Women in Machine Learning), Paris, poster</div></div>
+          <div class="auth">V. Nazarenko, <b>A. Lazareva</b>, A. Tarakanov · NeurIPS 2026 Workshop (Women in Machine Learning), Paris, poster</div>
+          <div class="links"><a href="assets/nazarenko-lazareva-tarakanov-wiml2026-poster.pdf">poster (PDF)</a></div></div>
       </article>
       <article class="paper">
         <div class="venue v-soft">arXiv<br>2026</div>
@@ -388,6 +392,19 @@
     <a class="frame" href="assets/lazareva-wiml2026-poster.pdf" aria-label="Open the poster PDF">
       <span class="tape" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <img src="assets/poster-preview.jpg" alt="Poster: Physics Priors Are Insurance, with the sign-change chart in the middle" loading="lazy" width="1543" height="992">
+    </a>
+  </div>
+  <div class="poster-grid second">
+    <div>
+      <span class="kicker">NeurIPS 2026 Workshop · Paris</span>
+      <h2>A flat curve means <span class="u">two things</span></h2>
+      <p>Varvara Nazarenko's poster, which I co-authored. We joined her PIEFS (learned spectral coordinates) with my LC-PINN, so one network takes the loss weight w as an input instead of being retrained for every w.</p>
+      <p>Accuracy stays at 0.96–0.99 for every w, and so does the accuracy of control networks that never see w. So a flat accuracy curve can't tell you whether the network uses w. The learned metric can: it changes with w the same way it does for networks trained one per w, and it ignores a shuffled w.</p>
+      <div class="chips"><a class="chip" href="assets/nazarenko-lazareva-tarakanov-wiml2026-poster.pdf">Download the poster (PDF)</a></div>
+    </div>
+    <a class="frame portrait" href="assets/nazarenko-lazareva-tarakanov-wiml2026-poster.pdf" aria-label="Open the Paris poster PDF">
+      <span class="tape" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <img src="assets/poster-paris-preview.jpg" alt="Poster: A Flat Curve Means Two Opposite Things, by Nazarenko, Lazareva and Tarakanov" loading="lazy" width="789" height="1100">
     </a>
   </div>
 </section>
